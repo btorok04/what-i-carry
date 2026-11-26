@@ -120,23 +120,85 @@
             '<button class="zip-pull" type="button" aria-label="Unzip the backpack to open it"><span class="zip-tab" aria-hidden="true"></span></button>' +
           '</div>' +
           '<h1 class="tagline" tabindex="-1" data-autofocus>' + C.site.tagline + '</h1>' +
-          '<p class="hint">Pull the zipper to open the backpack (click it, or Tab to it and press Enter).</p>' +
-          '<p class="hint hint-small">Or <a href="essay.html">read the whole project as an essay</a>.</p>' +
+          '<p class="hint">Grab the zipper pull and drag it to open the backpack.</p>' +
+          '<p class="hint hint-small">(Or click it, or Tab to it and press Enter.) You can also <a href="essay.html">read it as an essay</a>.</p>' +
         '</div>' +
       '</section>';
     var stage = view.querySelector('#bag');
+    var svg = stage.querySelector('svg');
     var pull = view.querySelector('.zip-pull');
-    var timer = null;
-    function open() {
-      if (stage.classList.contains('unzipping')) return;
-      stage.classList.add('unzipping');
+    var gap = stage.querySelector('.bp-gap-main');
+    var peek = stage.querySelector('.bp-peek');
+    gap.style.transition = 'none';
+    peek.style.transition = 'opacity .4s';
+
+    // The main zipper is a curve from its right end to its left end (SVG units).
+    var P = [[304, 120], [260, 100], [140, 100], [96, 120]];
+    function bez(t) {
+      var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+      return [a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0], a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1]];
+    }
+    var t = 0, done = false, drag = null, raf = 0, timer = null;
+    function setT(v) {
+      t = Math.max(0, Math.min(1, v));
+      var p = bez(t);
+      pull.style.left = (p[0] / 460 * 100) + '%';
+      pull.style.top = (p[1] / 500 * 100) + '%';
+      gap.style.strokeDashoffset = t < 0.01 ? '1.05' : String(1 - t);
+      peek.style.opacity = t > 0.75 ? '1' : '0';
+    }
+    function tFromX(clientX) {
+      var r = svg.getBoundingClientRect();
+      var x = (clientX - r.left) / r.width * 460, lo = 0, hi = 1;
+      for (var i = 0; i < 24; i++) { var mid = (lo + hi) / 2; if (bez(mid)[0] > x) lo = mid; else hi = mid; }
+      return (lo + hi) / 2;
+    }
+    function animateTo(target, ms, cb) {
+      cancelAnimationFrame(raf);
+      if (W.reduced()) { setT(target); if (cb) cb(); return; }
+      var from = t, start = performance.now();
+      (function step(now) {
+        var k = Math.min(1, (now - start) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        setT(from + (target - from) * e);
+        if (k < 1) raf = requestAnimationFrame(step); else if (cb) cb();
+      })(start);
+    }
+    function finish() {
+      if (done) return;
+      done = true; drag = null;
       pull.setAttribute('aria-disabled', 'true');
       announce('Unzipping the backpack.');
-      timer = setTimeout(function () { ui.justOpened = true; location.hash = '#/pack'; }, W.reduced() ? 150 : 1550);
+      animateTo(1, 250 + 1000 * (1 - t), function () {
+        timer = setTimeout(function () { ui.justOpened = true; location.hash = '#/pack'; }, W.reduced() ? 100 : 450);
+      });
     }
-    pull.addEventListener('click', function (e) { e.stopPropagation(); open(); });
-    stage.addEventListener('click', open);
-    ui.cleanup = function () { clearTimeout(timer); };
+    pull.addEventListener('pointerdown', function (e) {
+      if (done || (e.button !== undefined && e.button !== 0)) return;
+      e.preventDefault();
+      try { pull.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      cancelAnimationFrame(raf);
+      drag = { x: e.clientX, moved: false };
+      stage.classList.add('dragging');
+    });
+    pull.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) > 3) drag.moved = true;
+      if (drag.moved) setT(tFromX(e.clientX));   // the pull follows the mouse along the zipper
+    });
+    function release() {
+      if (!drag) return;
+      var moved = drag.moved;
+      drag = null;
+      stage.classList.remove('dragging');
+      if (!moved || t > 0.55) finish();          // a plain click, or pulled far enough
+      else animateTo(0, 450);                    // not far enough: it slides back
+    }
+    pull.addEventListener('pointerup', release);
+    pull.addEventListener('pointercancel', release);
+    pull.addEventListener('click', function (e) { e.stopPropagation(); if (e.detail === 0) finish(); }); // keyboard
+    stage.addEventListener('click', finish);
+    setT(0);
+    ui.cleanup = function () { clearTimeout(timer); cancelAnimationFrame(raf); };
     return { name: 'opening', title: '' };
   }
 

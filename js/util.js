@@ -58,10 +58,11 @@
     var list = function (arr) {
       return '<ul class="mla">' + arr.map(function (e) { return '<li>' + W.todo(e) + '</li>'; }).join('') + '</ul>';
     };
-    return '<h2 class="src-h">Works cited</h2>' + list(S.main) +
-      '<h2 class="src-h">Supporting thinkers</h2>' +
-      '<p class="src-note">These thinkers don’t have their own objects. They appear as margin notes (“Also in this pocket”).</p>' +
-      list(S.supporting);
+    var h = '<h2 class="src-h">Works cited</h2>' + list(S.main);
+    if (S.supporting && S.supporting.length) {
+      h += '<h2 class="src-h">Supporting thinkers</h2>' + list(S.supporting);
+    }
+    return h;
   };
 
   W.wait = function (ms) {

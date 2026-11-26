@@ -226,6 +226,9 @@ main { display: block; min-height: calc(100vh - var(--header-h)); overflow-x: cl
 /* ---------- opening ---------- */
 .view-opening { display: grid; place-items: center; padding: clamp(16px, 5vh, 48px) 16px 64px; text-align: center; }
 .bag-stage--hero { width: min(80vw, 420px); cursor: pointer; }
+.bag-stage--hero .zip-pull { cursor: grab; touch-action: none; }
+.bag-stage--hero.dragging, .bag-stage--hero.dragging .zip-pull { cursor: grabbing; }
+.bag-stage--hero.dragging .zip-tab { animation: none; transform: rotate(-8deg); }
 .tagline { font-size: clamp(1.55rem, 4.2vw, 2.4rem); font-style: italic; font-weight: 600; max-width: 22ch; margin: 1.25rem auto .5rem; }
 .hint { color: var(--ink-soft); margin: .25rem 0; }
 .hint-small { font-size: .95rem; }
