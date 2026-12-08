@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I Carry</title>
+  <meta name="description" content="An interactive backpack: nine objects, nine philosophical questions from one semester.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="opening">
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#/pack">What I Carry</a>
+    <nav class="progress" aria-label="Progress through the nine objects">
+      <ol class="dots" id="dots"></ol>
+    </nav>
+    <nav class="site-links" aria-label="Pages">
+      <a href="essay.html" class="link-essay">Read as essay</a>
+      <a href="#/sources">Sources</a>
+    </nav>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <aside class="plist" id="plist" aria-label="Packing list">
+    <button class="plist-toggle" type="button" aria-expanded="false" aria-controls="plist-card">
+      <span class="plist-toggle-text">Packing list</span>
+      <span class="plist-count" id="plist-count">0/9</span>
+    </button>
+    <div class="plist-card" id="plist-card" hidden>
+      <div class="plist-head">
+        <h2 class="plist-title">Packing list</h2>
+        <button class="plist-close" type="button" aria-label="Close the packing list">×</button>
+      </div>
+      <ol class="plist-items" id="plist-items"></ol>
+      <p class="plist-foot" id="plist-foot"></p>
+    </div>
+  </aside>
+
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared SVG filters: the slightly wobbly "hand-drawn" ink line -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <noscript><p class="noscript">This interactive version needs JavaScript. You can still <a href="essay.html">read the whole project as an essay</a>.</p></noscript>
+
+  <!-- Classic scripts (not modules) so the site also works when opened straight from a folder. -->
+  <script src="content.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
