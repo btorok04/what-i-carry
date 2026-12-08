@@ -20,7 +20,7 @@ window.CONTENT = {
   },
 
   intro: [
-    "This project is built around one image: a backpack. Each object inside stands for a question I picked up this semester and couldn’t put down. The front pocket holds questions about knowing, the main compartment holds questions about how to live, and a second backpack, clipped to the outside, holds the question about other people.",
+    "This project is built around one image: a backpack. Each object inside stands for a question I picked up this semester and couldn’t put down. The first chapter holds questions about knowing, the second about how to live, and the third about other people.",
     "This class was a very unique general class that I will remember forever."
   ],
 
@@ -29,9 +29,9 @@ window.CONTENT = {
   ],
 
   chapters: [
-    { id: 1, place: "Front pocket",           title: "What Can I Know?" },
+    { id: 1, place: "Main compartment",       title: "What Can I Know?" },
     { id: 2, place: "Main compartment",       title: "How Should I Live?" },
-    { id: 3, place: "Clipped to the outside", title: "What Do I Owe Other People?" }
+    { id: 3, place: "Main compartment",       title: "What Do I Owe Other People?" }
   ],
 
   objects: [
@@ -207,7 +207,8 @@ window.CONTENT = {
         { name: "Immanuel Kant", note: "(1724–1804), German philosopher, wrote the <em>Groundwork of the Metaphysics of Morals</em>." }
       ],
       story: [
-        "I liked that the categorical imperative asks me to be consistent, but I kept thinking of cases where a universal rule could hurt someone. So instead of pretending to agree, I wrote questions: If I enjoy helping someone, is my action worth less? Can I lie to protect an innocent person? What if I act from duty and the results are terrible? And how do I know I’m making an honest rule, not just justifying what I already want?"
+        "As I was reading Kant, the following questions kept coming up in my head:",
+        "<ul><li>If I enjoy helping someone, is my action worth less?</li><li>Should doing the morally right thing make me happy?</li><li>Can I lie to protect an innocent person?</li><li>What if I act from duty but cause terrible consequences?</li><li>How can I know whether I am creating an honest universal rule or merely justifying what I already want?</li></ul>"
       ],
       idea: [
         "Kant says an action’s moral worth comes from the principle behind it, not its results. A good will acts from duty: it does right because it is right.",
@@ -274,7 +275,7 @@ window.CONTENT = {
         { name: "Jon Kabat-Zinn", note: "(b. 1944), founder of Mindfulness-Based Stress Reduction." }
       ],
       story: [
-        "During Non-Sleep Deep Rest, I tried so hard to feel my left pinky toe and right eyebrow that it became funny: my brain kept reminding me of assignments while my breath kept inviting me back. I even wrote a dialogue in which my toe complained I had ignored it for more than twenty-two years; eventually I stopped fighting each thought, noticed it, and returned to my breath."
+        "During Non-Sleep Deep Rest, I tried so hard to feel my left pinky toe and right eyebrow that it became funny: my brain kept reminding me of assignments while my breath kept inviting me back. I wrote a dialogue in which my toe complained I had ignored it for more than twenty-two years; eventually I stopped fighting each thought, noticed it, and returned to my breath."
       ],
       idea: [
         "The <em>Tao Te Ching</em> praises water: soft and yielding, yet strong enough to wear down rock. <em>Wu wei</em>, “effortless action,” means acting without forcing, moving with things instead of against them.",
@@ -327,8 +328,8 @@ window.CONTENT = {
 
     /* ---------------------------------------------------------------- 9 */
     {
-      id: 9, chapter: 3, icon: "backpack2",
-      name: "Second backpack",
+      id: 9, chapter: 3, icon: "scoreboard",
+      name: "Scoreboard",
       thinkersShort: "Levinas and Robinson",
       question: "Can I understand someone without agreeing with them?",
       thinkers: [
@@ -346,10 +347,8 @@ window.CONTENT = {
       also: [],
       carry: "Understanding begins when I stop treating the conversation as something I must win.",
       interaction: {
-        type: "secondBackpack",
-        essay: "In the interactive version, the reader has to set down their own backpack before opening this one; it stays visible, dimmed, at the side. The conversation appears under a “Who’s winning?” scoreboard, and putting the scoreboard away opens up more of it.",
-        gateText: "This backpack isn’t yours. To open it, set yours down first.",
-        afterSetDown: "Your backpack is right there. You haven’t lost anything.",
+        type: "scoreboard",
+        essay: "In the interactive version, the conversation appears under a “Who’s winning?” scoreboard, and putting the scoreboard away opens up more of it.",
         intro: "Play the sauna conversation. Then decide whether you need the scoreboard.",
         speakers: { a: "Me", b: "My roommate" },
         /* Shown while the scoreboard is out. Each line scores a "point". */

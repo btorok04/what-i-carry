@@ -81,39 +81,17 @@
       '<path d="M50 8 L50 52 M36 22 L64 22" stroke-width="2"/>' +
       '<path d="M14 56 L86 56 C84 78 68 88 50 88 C32 88 16 78 14 56 Z" fill="var(--bag)" stroke-width="3"/>' +
       '<path d="M12 56 L88 56" stroke-width="4"/><path d="M24 66 C36 72 64 72 76 66" fill="none" stroke-width="1.6" stroke-dasharray="2 5"/>',
-    backpack2:
-      '<path d="M40 18 C38 4 62 4 60 18" fill="none" stroke-width="4"/>' +
-      '<path d="M22 32 C22 20 34 16 50 16 C66 16 78 20 78 32 L82 82 C82 92 70 94 50 94 C30 94 18 92 18 82 Z" fill="var(--bag2)" stroke-width="3"/>' +
-      '<path d="M26 40 C40 32 60 32 74 40" fill="none" stroke-width="3"/>' +
-      '<path d="M30 60 C30 54 36 52 50 52 C64 52 70 54 70 60 L71 82 C71 86 64 88 50 88 C36 88 29 86 29 82 Z" fill="var(--bag2-dark)" stroke-width="2.5"/>' +
-      '<ellipse cx="80" cy="22" rx="10" ry="5" fill="none" stroke="var(--slate)" stroke-width="3" transform="rotate(40 80 22)"/>'
+    scoreboard:
+      '<path d="M12 22 L88 22 L88 76 L12 76 Z" fill="var(--paper-2)" stroke-width="3"/>' +
+      '<path d="M50 22 L50 76" stroke-width="2.5"/>' +
+      '<path d="M26 38 L34 34 L34 64 M26 64 L42 64" fill="none" stroke-width="3.5"/>' +
+      '<path d="M60 40 C62 32 76 32 76 40 C76 48 60 56 60 64 L78 64" fill="none" stroke-width="3.5"/>' +
+      '<path d="M30 76 L26 92 M70 76 L74 92" stroke-width="3"/>'
   };
 
   D.icon = function (name) {
     return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#rough)" ' + INK + ' stroke-width="3">' +
       (icons[name] || '') + '</g></svg>';
-  };
-
-  /* Your own backpack, small (object 9 gate and the dimmed dock). */
-  D.myBag = function () {
-    return '<svg viewBox="0 0 100 110" aria-hidden="true" focusable="false"><g filter="url(#rough)" ' + INK + ' stroke-width="3">' +
-      '<path d="M40 18 C37 4 63 4 60 18" fill="none" stroke-width="4"/>' +
-      '<path d="M20 30 C20 18 34 14 50 14 C66 14 80 18 80 30 L84 92 C84 102 70 106 50 106 C30 106 16 102 16 92 Z" fill="var(--bag)"/>' +
-      '<path d="M24 34 C40 26 60 26 76 34" fill="none" stroke-width="3.5"/>' +
-      '<path d="M28 64 C28 58 36 56 50 56 C64 56 72 58 72 64 L73 94 C73 98 64 100 50 100 C36 100 27 98 27 94 Z" fill="var(--bag-dark)" stroke-width="2.5"/>' +
-      '<path d="M31 66 C42 62 58 62 69 66" fill="none" stroke-width="3"/>' +
-      '</g></svg>';
-  };
-
-  /* Their backpack, larger, can be opened (object 9 gate). */
-  D.theirBag = function () {
-    return '<svg viewBox="0 0 120 130" aria-hidden="true" focusable="false"><g filter="url(#rough)" ' + INK + ' stroke-width="3">' +
-      '<path d="M48 20 C45 4 75 4 72 20" fill="none" stroke-width="4"/>' +
-      '<path d="M24 34 C24 20 40 16 60 16 C80 16 96 20 96 34 L100 110 C100 122 84 126 60 126 C36 126 20 122 20 110 Z" fill="var(--bag2)"/>' +
-      '<path class="their-gap" pathLength="1" d="M92 38 C76 28 44 28 28 38" fill="none" stroke="var(--bag-inside)" stroke-width="14"/>' +
-      '<path d="M28 38 C44 28 76 28 92 38" fill="none" stroke-width="3.5"/>' +
-      '<path d="M34 76 C34 68 44 66 60 66 C76 66 86 68 86 76 L87 110 C87 116 76 118 60 118 C44 118 33 116 33 110 Z" fill="var(--bag2-dark)" stroke-width="2.5"/>' +
-      '</g></svg>';
   };
 
   /* Simple human figure for the labels (object 3). */

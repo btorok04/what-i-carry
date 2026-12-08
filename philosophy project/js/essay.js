@@ -40,7 +40,7 @@
       case 'hold':
         h += W.paras(d.locked);
         break;
-      case 'secondBackpack':
+      case 'scoreboard':
         h += '<p class="eo-sub">The conversation</p>' + transcript(d.scored.concat(d.opened), d.speakers);
         break;
     }

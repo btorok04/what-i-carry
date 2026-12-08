@@ -225,44 +225,18 @@
 
   function renderPack() {
     var next = nextSuggested();
-    if (ui.lastObject) { ui.open = true; ui.lastObject = null; } // coming back from an object: keep it open
+    ui.lastObject = null;
     view.innerHTML =
       '<section class="view view-pack">' +
         '<div class="pack-head">' +
           '<h1 tabindex="-1" data-autofocus>Inside the backpack</h1>' +
-          '<p class="lede">Open the main compartment and pick something up. Go in any order; the numbers mark a suggested path from 1 to 9.</p>' +
+          '<p class="lede">Pick something up. Go in any order; the numbers mark a suggested path from 1 to 9.</p>' +
+          (next
+            ? '<p class="next-hint">Suggested next: <a href="#/object/' + next.id + '">' + next.id + '. ' + next.name + '</a></p>'
+            : '<p class="next-hint">Everything is packed. <a href="#/end">Zip it up →</a></p>') +
         '</div>' +
-        '<div class="pack-layout">' +
-          '<div class="bag-col">' +
-            '<div class="bag-stage is-open" id="bag">' +
-              D.backpack('An open backpack with one main compartment') +
-              '<button type="button" class="hotspot hs-main' + (next && !ui.open ? ' is-next' : '') + '" aria-expanded="' + ui.open + '" aria-controls="tray-main">' +
-                '<span class="chip">Main compartment</span><span class="sr-only">: all nine objects</span></button>' +
-            '</div>' +
-            (next
-              ? '<p class="next-hint">Suggested next: <a href="#/object/' + next.id + '">' + next.id + '. ' + next.name + '</a></p>'
-              : '<p class="next-hint">Everything is packed. <a href="#/end">Zip it up →</a></p>') +
-          '</div>' +
-          '<div class="trays">' +
-            '<p class="tray-empty" id="tray-empty"' + (ui.open ? ' hidden' : '') + '>Open the main compartment to see what’s inside.</p>' +
-            '<div id="tray-main"' + (ui.open ? '' : ' hidden') + '>' + tray(1, next) + tray(2, next) + tray(3, next) + '</div>' +
-          '</div>' +
-        '</div>' +
+        '<div class="trays' + (ui.justOpened && !W.reduced() ? ' pop-in' : '') + '">' + tray(1, next) + tray(2, next) + tray(3, next) + '</div>' +
       '</section>';
-
-    var btn = view.querySelector('.hs-main');
-    btn.addEventListener('click', function () {
-      ui.open = !ui.open;
-      btn.setAttribute('aria-expanded', String(ui.open));
-      btn.classList.remove('is-next');
-      var t = view.querySelector('#tray-main');
-      t.hidden = !ui.open;
-      view.querySelector('#tray-empty').hidden = ui.open;
-      announce('Main compartment ' + (ui.open ? 'opened.' : 'closed.'));
-      if (ui.open && window.innerWidth < 900) {
-        t.scrollIntoView({ behavior: W.reduced() ? 'auto' : 'smooth', block: 'start' });
-      }
-    });
     ui.justOpened = false;
     return { name: 'pack', title: 'Inside the backpack' };
   }
@@ -272,7 +246,7 @@
     var ch = W.chapter(o.chapter);
     var prev = byId(o.id - 1), next = byId(o.id + 1);
     var packed = isPacked(o.id);
-    var gated = o.interaction.type === 'secondBackpack';
+    var gated = false;
     var hid = gated ? ' hidden' : '';
     var also = (o.also || []).map(function (a) {
       return '<div class="margin-note"><p class="mn-head">Also in this pocket:</p><p><strong>' + a.who + '</strong>: ' + W.todo(a.note) + '</p></div>';

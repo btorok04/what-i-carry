@@ -20,7 +20,7 @@ window.CONTENT = {
   },
 
   intro: [
-    "This project is built around one image: a backpack. Each object inside stands for a question I picked up this semester and couldn’t put down. The front pocket holds questions about knowing, the main compartment holds questions about how to live, and a second backpack, clipped to the outside, holds the question about other people.",
+    "This project is built around one image: a backpack. Each object inside stands for a question I picked up this semester and couldn’t put down. The first chapter holds questions about knowing, the second about how to live, and the third about other people.",
     "This class was a very unique general class that I will remember forever."
   ],
 
@@ -328,8 +328,8 @@ window.CONTENT = {
 
     /* ---------------------------------------------------------------- 9 */
     {
-      id: 9, chapter: 3, icon: "backpack2",
-      name: "Second backpack",
+      id: 9, chapter: 3, icon: "scoreboard",
+      name: "Scoreboard",
       thinkersShort: "Levinas and Robinson",
       question: "Can I understand someone without agreeing with them?",
       thinkers: [
@@ -347,10 +347,8 @@ window.CONTENT = {
       also: [],
       carry: "Understanding begins when I stop treating the conversation as something I must win.",
       interaction: {
-        type: "secondBackpack",
-        essay: "In the interactive version, the reader has to set down their own backpack before opening this one; it stays visible, dimmed, at the side. The conversation appears under a “Who’s winning?” scoreboard, and putting the scoreboard away opens up more of it.",
-        gateText: "This backpack isn’t yours. To open it, set yours down first.",
-        afterSetDown: "Your backpack is right there. You haven’t lost anything.",
+        type: "scoreboard",
+        essay: "In the interactive version, the conversation appears under a “Who’s winning?” scoreboard, and putting the scoreboard away opens up more of it.",
         intro: "Play the sauna conversation. Then decide whether you need the scoreboard.",
         speakers: { a: "Me", b: "My roommate" },
         /* Shown while the scoreboard is out. Each line scores a "point". */

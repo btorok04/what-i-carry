@@ -583,60 +583,9 @@
   };
 
   /* ================================================================ 9
-     Set down your backpack → open theirs → scoreboard conversation    */
-  I.secondBackpack = function (el, o, ctx) {
-    var d = o.interaction, page = ctx.page, timers = [];
-    var slot = page.querySelector('.gate-slot');
-    var packed = ctx.packedCount();
-    slot.innerHTML =
-      '<div class="gate">' +
-        '<p class="gate-text">' + t(d.gateText) + '</p>' +
-        '<div class="gate-stage">' +
-          '<div class="my-bag-slot"><div class="my-bag" role="img" aria-label="Your backpack, with ' + packed + ' of 9 objects packed">' + D.myBag() +
-            '<span class="my-bag-label" aria-hidden="true">Your backpack · ' + packed + '/9</span></div></div>' +
-          '<div class="their-bag" role="img" aria-label="Their backpack, still closed">' + D.theirBag() + '</div>' +
-        '</div>' +
-        '<button type="button" class="btn btn-primary set-down">Set down your backpack</button>' +
-      '</div>';
-    var gate = $(slot, '.gate'), myBag = $(slot, '.my-bag'), setDown = $(slot, '.set-down');
-
-    setDown.addEventListener('click', function () {
-      var fast = ctx.reduced();
-      // FLIP: move my bag into the dock at the side, animating from where it was
-      var before = myBag.getBoundingClientRect();
-      document.body.appendChild(myBag); // dock it at the side of the window
-      myBag.classList.add('docked');
-      myBag.setAttribute('aria-label', 'Your backpack, set down beside you. It is still here.');
-      $(myBag, '.my-bag-label').textContent = 'Your backpack (set down, still here)';
-      var pick = document.createElement('button');
-      pick.type = 'button'; pick.className = 'pickup'; pick.textContent = 'Pick it back up';
-      pick.setAttribute('aria-label', 'Pick your backpack back up and return to it');
-      pick.addEventListener('click', function () { location.hash = '#/pack'; });
-      myBag.appendChild(pick);
-      myBag.removeAttribute('role');
-      if (!fast && myBag.animate) {
-        var after = myBag.getBoundingClientRect();
-        myBag.animate([
-          { transform: 'translate(' + (before.left - after.left) + 'px,' + (before.top - after.top) + 'px) scale(' + (before.width / after.width) + ')', opacity: 1, filter: 'none' },
-          { transform: 'none' }
-        ], { duration: 1100, easing: 'cubic-bezier(.4,.1,.2,1)' });
-      }
-      setDown.remove();
-      gate.classList.add('is-unlocked');
-      $(gate, '.gate-text').textContent = W.plain(d.afterSetDown);
-      $(gate, '.their-bag').setAttribute('aria-label', 'Their backpack, now open');
-
-      timers.push(setTimeout(function () {
-        var q = document.createElement('blockquote');
-        q.className = 'big-quote'; q.setAttribute('tabindex', '-1');
-        q.innerHTML = '<p>“' + t(o.quote.text) + '”</p><cite>(' + t(o.quote.cite) + ')</cite>';
-        gate.insertAdjacentElement('afterend', q);
-        $$(page, '.sec, .obj-margin').forEach(function (s) { s.hidden = false; });
-        q.focus({ preventScroll: true });
-        q.scrollIntoView({ behavior: fast ? 'auto' : 'smooth', block: 'center' });
-        ctx.announce('You set your backpack down. It stays beside you. ' + W.plain(o.quote.text));
-      }, fast ? 0 : 1300));
-    });
+     Scoreboard conversation                                           */
+  I.scoreboard = function (el, o, ctx) {
+    var d = o.interaction, timers = [];
 
     // --- the conversation with a scoreboard ---
     var sp = d.speakers;
@@ -689,11 +638,16 @@
         d.opened.forEach(function (L, k) {
           timers.push(setTimeout(function () { addLine(L, false, true); }, fast ? 0 : 400 + k * 900));
         });
+        timers.push(setTimeout(function () {
+          var q = document.createElement('blockquote');
+          q.className = 'big-quote';
+          q.innerHTML = '<p>“' + t(o.quote.text) + '”</p><cite>(' + t(o.quote.cite) + ')</cite>';
+          el.appendChild(q);
+        }, fast ? 0 : 400 + d.opened.length * 900));
       }, fast ? 0 : 700));
     });
     return function () {
       timers.forEach(clearTimeout);
-      if (myBag.parentNode === document.body) document.body.removeChild(myBag);
     };
   };
 })();
