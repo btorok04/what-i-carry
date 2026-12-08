@@ -1,0 +1,55 @@
+/* "Read as essay": a clean, printable reading page. */
+.essay-page .site-header { justify-content: space-between; }
+.print-btn { min-height: 36px; padding: .2rem .8rem; font-size: .95rem; }
+.essay { max-width: 720px; margin: 0 auto; padding: 32px 16px 96px; }
+.essay [id] { scroll-margin-top: 80px; }
+.essay-head { text-align: center; margin-bottom: 2.5rem; }
+.essay-head h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: .3rem 0; }
+.essay-sub { font-style: italic; font-size: 1.2rem; margin: 0; }
+.essay-author { margin-top: .6rem; }
+.toc { border: 2px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.4rem; background: rgba(255,255,255,.35); }
+.toc h2 { font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .4rem; }
+.toc ol { margin: 0; padding-left: 1.2rem; }
+.toc ol ol { list-style: none; padding-left: .6rem; font-size: .95rem; }
+.essay-sec, .essay-chapter { margin-top: 3rem; }
+.essay h2 { font-size: 1.7rem; }
+.chapter-h { padding: .9rem 1rem; background: var(--tint); border: 2px solid var(--ink); border-radius: var(--radius); }
+.chapter-h span { display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tint-ink); }
+.essay-obj { margin: 2.2rem 0 3rem; padding-bottom: 2rem; border-bottom: 2px dashed var(--line); }
+.eo-head { display: flex; gap: 1rem; align-items: flex-start; }
+.eo-ico { width: 56px; height: 56px; flex: none; }
+.eo-ico svg { width: 100%; height: 100%; }
+.eo-kicker { margin: 0; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tint-ink, var(--ink-soft)); font-weight: 700; }
+.eo-q { font-size: 1.6rem; margin: .2rem 0 0; }
+.essay-obj h4 { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 1.6rem 0 .4rem; }
+.eo-list { padding-left: 1.2rem; }
+.eo-list li { margin-bottom: .35rem; }
+.eo-sub { font-weight: 700; margin-bottom: .3rem; }
+.eo-note { font-style: italic; color: var(--ink-soft); }
+.eo-haiku { font-style: italic; padding-left: 1rem; border-left: 3px solid var(--line); }
+.transcript { padding: .5rem 1rem; border-left: 3px solid var(--slate); background: rgba(200,210,219,.25); }
+.transcript p { margin: .3rem 0; }
+.eo-margin { font-size: .95rem; margin: 1rem 0; padding: .6rem 1rem; border-left: 3px solid var(--slate); background: rgba(200,210,219,.3); }
+.eo-margin span { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); font-weight: 700; }
+.eo-quote { margin: 1.4rem 0; padding: .6rem 0 .6rem 1.2rem; border-left: 5px solid var(--accent); font-size: 1.45rem; font-style: italic; line-height: 1.3; }
+.eo-quote p { margin: 0; }
+.eo-quote cite { display: block; font-size: 1rem; font-style: normal; color: var(--ink-soft); margin-top: .4rem; }
+.eo-carry { font-family: var(--hand); font-size: 1.9rem; font-weight: 700; line-height: 1.2; background: var(--note); display: inline-block; padding: .5rem 1rem; transform: rotate(-.8deg); border: 1px solid rgba(43,38,34,.2); }
+.eo-packlist { font-family: var(--hand); font-size: 1.5rem; line-height: 1.4; background: var(--note); padding: 1rem 1.4rem; border: 2px solid var(--ink); }
+.eo-packlist .eo-sub { font-family: var(--serif); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+.eo-packlist ol { margin: 0; padding-left: 1.6rem; }
+
+@media print {
+  @page { margin: 2cm; }
+  body { background: #fff; font-size: 11.5pt; line-height: 1.5; }
+  .site-header, .skip-link, .toc { display: none !important; }
+  .essay { max-width: none; padding: 0; }
+  .essay-chapter { break-before: page; }
+  .essay-obj { break-inside: auto; border-bottom: 1px solid #999; }
+  .eo-head, .essay-obj h4 { break-after: avoid; }
+  .chapter-h { background: none; border: 0; border-bottom: 2px solid #000; border-radius: 0; padding: 0 0 .3rem; }
+  mark.todo { background: #eee; outline: 1px dashed #666; }
+  .transcript, .eo-margin { background: none; }
+  .eo-carry, .eo-packlist { background: none; transform: none; }
+  a { color: inherit; text-decoration: none; }
+}
